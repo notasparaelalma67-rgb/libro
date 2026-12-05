@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel · Encuentros para el Alma</title>
+<style>
+:root{--bordo:#5C1A1A;--bordo2:#8B3030;--crema:#F5EDD8;--crema2:#EAD9B8;--dorado:#C9A84C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bordo);color:#1C0E06;font-family:Lato,Arial,sans-serif;padding:14px}
+main{max-width:520px;margin:0 auto}
+h1{font-family:Georgia,serif;color:var(--crema);font-size:24px;text-align:center;margin:6px 0 14px}
+.c{background:var(--crema);border:2px solid var(--dorado);border-radius:16px;padding:14px;margin-bottom:12px}
+h2{font-family:Georgia,serif;color:var(--bordo);font-size:20px;margin:0 0 8px}
+label{display:block;font-weight:700;font-size:14px;color:var(--bordo);margin:8px 0 3px}
+input[type=text],input[type=email],input[type=password]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #d9c18a;border-radius:10px;background:#fffaf0}
+.ck{display:flex;gap:8px;align-items:center;margin:9px 0;font-size:15px}
+.ck input{width:20px;height:20px}
+button{font:inherit;font-weight:700;font-size:16px;padding:12px 16px;border-radius:30px;border:2px solid var(--dorado);background:var(--bordo);color:var(--crema);cursor:pointer;margin:8px 6px 0 0}
+button.s{background:transparent;color:var(--bordo)}
+.res{margin-top:10px;background:var(--crema2);border-radius:10px;padding:10px;font-size:15px;word-break:break-all;display:none}
+.res.ok{display:block}.res.mal{display:block;background:#f6d2d2;color:#5a0d0d}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:5px 4px;border-bottom:1px solid #d9c18a;text-align:left;word-break:break-all}
+small{color:#5a4636}
+</style></head><body><main>
+<h1>Panel de Lily</h1>
+<div class="c"><h2>Tu clave</h2>
+ <label for="k">Clave del panel</label><input type="password" id="k" autocomplete="off">
+ <small>Se escribe acá cada vez. No queda guardada.</small></div>
+
+<div class="c"><h2>Dar acceso al libro</h2>
+ <small>Para ventas en efectivo, regalos tuyos o reenviar un acceso.</small>
+ <label for="e">Mail de la persona</label><input type="email" id="e" placeholder="nombre@gmail.com">
+ <label for="n">Nota (solo para vos, opcional)</label><input type="text" id="n" placeholder="Ej.: pagó en efectivo">
+ <label for="rg">Si es un regalo tuyo, ¿de parte de quién?</label><input type="text" id="rg" placeholder="Dejalo vacío si no es regalo">
+ <div class="ck"><input type="checkbox" id="m" checked><label for="m" style="margin:0">Mandarle el mail con su acceso</label></div>
+ <button id="dar">Dar acceso</button>
+ <div class="res" id="r1"></div></div>
+
+<div class="c"><h2>Si algo falla con una persona</h2>
+ <label for="e2">Mail de la persona</label><input type="email" id="e2">
+ <button class="s" id="lib">Liberar sus dispositivos</button><button class="s" id="rev">Quitarle el acceso</button>
+ <div class="res" id="r2"></div></div>
+
+<div class="c"><h2>Ver a todos</h2>
+ <button class="s" id="ver">Mostrar la lista</button>
+ <div class="res" id="r3"></div></div>
+</main>
+<script>
+var URL_ADMIN='https://mwlvvtzjvwymlglpbwiy.supabase.co/functions/v1/admin';
+function $(i){return document.getElementById(i)}
+function sal(id,t,mal){var r=$(id);r.className='res '+(mal?'mal':'ok');r.textContent=t;return r}
+function llamar(c){
+  if(!$('k').value){return Promise.reject('Escribí primero tu clave arriba.');}
+  return fetch(URL_ADMIN,{method:'POST',headers:{'content-type':'application/json','x-admin-key':$('k').value},body:JSON.stringify(c)})
+   .then(function(r){if(r.status===401)throw 'La clave no es correcta, o la función no está habilitada para recibir llamadas (revisá "Verify JWT").';return r.json().catch(function(){throw 'No pude leer la respuesta.';});})
+   .then(function(j){if(!j||!j.ok)throw 'No se pudo hacer. Probá de nuevo.';return j;});
+}
+function err(id){return function(e){sal(id,String(e&&e.message||e),true);};}
+$('dar').onclick=function(){
+  var em=$('e').value.trim();if(!em){sal('r1','Escribí el mail de la persona.',true);return;}
+  sal('r1','Un momento…');
+  llamar({accion:'otorgar',email:em,regalo_de:$('rg').value.trim()||undefined,nota:$('n').value.trim()||undefined,enviar_mail:$('m').checked}).then(function(j){
+    var r=sal('r1',(j.nuevo?'Listo, acceso creado. ':'Esa persona ya tenía acceso. ')+(j.mail_enviado?'Se le envió el mail.':'No se envió mail.')+'\n'+j.link);
+    r.style.whiteSpace='pre-wrap';
+    var b=document.createElement('button');b.className='s';b.textContent='Copiar el acceso';b.onclick=function(){try{navigator.clipboard.writeText(j.link);b.textContent='Copiado ✓';}catch(x){}};r.appendChild(document.createElement('br'));r.appendChild(b);
+    var w=document.createElement('a');w.href='https://wa.me/?text='+encodeURIComponent(j.link);w.target='_blank';w.rel='noopener';var b2=document.createElement('button');b2.className='s';b2.textContent='Enviar por WhatsApp';w.appendChild(b2);r.appendChild(w);
+  }).catch(err('r1'));
+};
+$('lib').onclick=function(){var em=$('e2').value.trim();if(!em){sal('r2','Escribí el mail.',true);return;}llamar({accion:'liberar_dispositivos',email:em}).then(function(){sal('r2','Listo: puede entrar de nuevo desde 2 dispositivos.');}).catch(err('r2'));};
+$('rev').onclick=function(){var em=$('e2').value.trim();if(!em){sal('r2','Escribí el mail.',true);return;}if(!confirm('¿Quitarle el acceso a '+em+'?'))return;llamar({accion:'revocar',email:em}).then(function(){sal('r2','Listo: ya no tiene acceso.');}).catch(err('r2'));};
+$('ver').onclick=function(){
+  llamar({accion:'listar'}).then(function(j){var r=sal('r3','');var t=document.createElement('table');t.innerHTML='<tr><th>Mail</th><th>Origen</th><th>Activo</th></tr>';
+    (j.compradores||[]).forEach(function(c){var tr=document.createElement('tr');[c.email,c.origen+(c.regalo_de?' (de '+c.regalo_de+')':''),c.activo?'sí':'no'].forEach(function(x){var td=document.createElement('td');td.textContent=x;tr.appendChild(td);});t.appendChild(tr);});
+    r.appendChild(t);r.insertBefore(document.createTextNode((j.compradores||[]).length+' personas'),t);}).catch(err('r3'));
+};
+</script></body></html>
