@@ -36,6 +36,13 @@ small{color:#5a4636}
  <button id="dar">Dar acceso</button>
  <div class="res" id="r1"></div></div>
 
+<div class="c"><h2>Regalo pagado en efectivo</h2>
+ <small>Cuando alguien te paga fuera de la tienda (efectivo o transferencia) y quiere regalar el libro. Le llegan los mismos 2 mails que a quien compra con tarjeta.</small>
+ <label for="eb">Mail de quien compra el regalo</label><input type="email" id="eb" placeholder="nombre@gmail.com">
+ <label for="nb">Su nombre (opcional)</label><input type="text" id="nb" placeholder="Ej.: Susana">
+ <button id="reg">Mandarle el regalo</button>
+ <div class="res" id="r4"></div></div>
+
 <div class="c"><h2>Si algo falla con una persona</h2>
  <label for="e2">Mail de la persona</label><input type="email" id="e2">
  <button class="s" id="lib">Liberar sus dispositivos</button><button class="s" id="rev">Quitarle el acceso</button>
@@ -52,7 +59,7 @@ function sal(id,t,mal){var r=$(id);r.className='res '+(mal?'mal':'ok');r.textCon
 function llamar(c){
   if(!$('k').value){return Promise.reject('Escribí primero tu clave arriba.');}
   return fetch(URL_ADMIN,{method:'POST',headers:{'content-type':'application/json','x-admin-key':$('k').value},body:JSON.stringify(c)})
-   .then(function(r){if(r.status===401)throw 'La clave no es correcta, o la función no está habilitada para recibir llamadas (revisá "Verify JWT").';return r.json().catch(function(){throw 'No pude leer la respuesta.';});})
+   .then(function(r){if(r.status===401)throw 'La clave no es correcta. Escribila de nuevo, sin espacios.';return r.json().catch(function(){throw 'No pude leer la respuesta.';});})
    .then(function(j){if(!j||!j.ok)throw 'No se pudo hacer. Probá de nuevo.';return j;});
 }
 function err(id){return function(e){sal(id,String(e&&e.message||e),true);};}
@@ -63,8 +70,17 @@ $('dar').onclick=function(){
     var r=sal('r1',(j.nuevo?'Listo, acceso creado. ':'Esa persona ya tenía acceso. ')+(j.mail_enviado?'Se le envió el mail.':'No se envió mail.')+'\n'+j.link);
     r.style.whiteSpace='pre-wrap';
     var b=document.createElement('button');b.className='s';b.textContent='Copiar el acceso';b.onclick=function(){try{navigator.clipboard.writeText(j.link);b.textContent='Copiado ✓';}catch(x){}};r.appendChild(document.createElement('br'));r.appendChild(b);
-    var w=document.createElement('a');w.href='https://wa.me/?text='+encodeURIComponent(j.link);w.target='_blank';w.rel='noopener';var b2=document.createElement('button');b2.className='s';b2.textContent='Enviar por WhatsApp';w.appendChild(b2);r.appendChild(w);
+    var w=document.createElement('a');w.href='https://wa.me/?text='+encodeURIComponent('Hola. Te mando la vista previa del libro, antes del lanzamiento. Es solo para vos, así que te pido que no la compartas. Me encantaría que la mires con calma y, si ves algo para corregir, me lo hagas saber, que estoy a tiempo de cambiarlo. Gracias por estar siempre conmigo 💛\n\n'+j.link);w.target='_blank';w.rel='noopener';var b2=document.createElement('button');b2.className='s';b2.textContent='Enviar por WhatsApp';w.appendChild(b2);r.appendChild(w);
   }).catch(err('r1'));
+};
+$('reg').onclick=function(){
+  var em=$('eb').value.trim();if(!em||em.indexOf('@')<1){sal('r4','Escribí el mail de quien compra.',true);return;}
+  sal('r4','Un momento… (tarda unos segundos)');
+  llamar({accion:'regalo',email:em,nombre:$('nb').value.trim()||undefined}).then(function(j){
+    var r=sal('r4',(j.mail_enviado?'Listo. Le llegaron 2 mails a '+em+': la tarjeta del regalo y cómo entregarla.':'El regalo quedó creado, pero el mail no salió. Usá el botón de abajo para mandarle la tarjeta por WhatsApp.'));
+    r.style.whiteSpace='pre-wrap';
+    var w=document.createElement('a');w.href='https://wa.me/?text='+encodeURIComponent('Tu regalo de Encuentros para el Alma con Lily está listo. Tocá acá para abrir la tarjeta:\n'+j.tarjeta);w.target='_blank';w.rel='noopener';var b2=document.createElement('button');b2.className='s';b2.textContent='Enviarle la tarjeta por WhatsApp';w.appendChild(b2);r.appendChild(document.createElement('br'));r.appendChild(w);
+  }).catch(err('r4'));
 };
 $('lib').onclick=function(){var em=$('e2').value.trim();if(!em){sal('r2','Escribí el mail.',true);return;}llamar({accion:'liberar_dispositivos',email:em}).then(function(){sal('r2','Listo: puede entrar de nuevo desde 2 dispositivos.');}).catch(err('r2'));};
 $('rev').onclick=function(){var em=$('e2').value.trim();if(!em){sal('r2','Escribí el mail.',true);return;}if(!confirm('¿Quitarle el acceso a '+em+'?'))return;llamar({accion:'revocar',email:em}).then(function(){sal('r2','Listo: ya no tiene acceso.');}).catch(err('r2'));};
