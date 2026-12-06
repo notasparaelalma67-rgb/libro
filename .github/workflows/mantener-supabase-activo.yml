@@ -13,7 +13,7 @@ jobs:
         run: |
           code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 -X POST \
             -H "content-type: application/json" \
-            -d '{"k":"mantener-activo","d":"github"}' \
+            -d '{"k":"mantener-activo","d":"github-actions"}' \
             https://mwlvvtzjvwymlglpbwiy.supabase.co/functions/v1/acceso)
           echo "Respuesta de la base: $code"
           if [ "$code" != "403" ] && [ "$code" != "200" ]; then
