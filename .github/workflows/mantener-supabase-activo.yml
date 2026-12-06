@@ -1,0 +1,22 @@
+name: Mantener Supabase activo
+
+on:
+  schedule:
+    - cron: '17 12 * * *'
+  workflow_dispatch:
+
+jobs:
+  consultar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar la base de Encuentros para el Alma
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 -X POST \
+            -H "content-type: application/json" \
+            -d '{"k":"mantener-activo","d":"github"}' \
+            https://mwlvvtzjvwymlglpbwiy.supabase.co/functions/v1/acceso)
+          echo "Respuesta de la base: $code"
+          if [ "$code" != "403" ] && [ "$code" != "200" ]; then
+            echo "La base no respondió como se esperaba"
+            exit 1
+          fi
