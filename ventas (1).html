@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mis ventas · Encuentros para el Alma con Lily</title>
+<style>
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F6EEDC;color:#3b2a22;font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.5}
+.top{background:#5C1A1A;color:#F0D98A;text-align:center;padding:16px;font-size:15px;letter-spacing:.6px;font-family:Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 18px 60px}
+h1{color:#5C1A1A;font-size:1.6em;margin:.4em 0 .1em;text-align:center}
+.sub{text-align:center;color:#8B3030;font-style:italic;margin:0 0 18px}
+.caja{background:#fff8ea;border:1px solid #D9B85A;border-radius:14px;padding:16px 18px;margin:14px 0;text-align:center}
+.caja small{display:block;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:#8B6A2A}
+.caja b{display:block;font-size:2em;color:#5C1A1A;margin:2px 0}
+.fila{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px solid #E3CF9A;font-family:Arial,sans-serif;font-size:16px}
+.fila span:last-child{font-weight:700;color:#5C1A1A;white-space:nowrap}
+.fila.dev{opacity:.5;text-decoration:line-through}
+h2{font-size:1.1em;color:#8B3030;margin:26px 0 4px}
+.nota{font-family:Arial,sans-serif;font-size:14px;color:#5a4636;margin:18px 0}
+button{display:block;margin:20px auto;background:#5C1A1A;color:#F0D98A;border:0;border-radius:30px;padding:13px 26px;font-weight:700;font-size:16px;font-family:Arial,sans-serif}
+#msg{text-align:center;font-family:Arial,sans-serif;margin:30px 0}
+</style></head><body>
+<div class="top">ENCUENTROS PARA EL ALMA CON LILY</div>
+<main>
+<h1>Hola, Ayelén</h1>
+<p class="sub">Acá ves tus ventas y tu comisión</p>
+<div id="msg">Cargando tus ventas…</div>
+<div id="cont" style="display:none">
+  <div class="caja"><small>Este mes</small><b id="nmes">0 ventas</b><span id="cmes"></span></div>
+  <div class="caja"><small>Total acumulado</small><b id="ntot">0 ventas</b><span id="ctot"></span></div>
+  <div id="lista"></div>
+  <p class="nota" id="pie"></p>
+  <button onclick="cargar()">Actualizar</button>
+</div>
+</main>
+<script>
+var URL_ADMIN='https://mwlvvtzjvwymlglpbwiy.supabase.co/functions/v1/admin';
+var K='';
+try{var p=new URLSearchParams(location.search).get('k');if(p){localStorage.setItem('vend_k',p);history.replaceState(null,'',location.pathname);}K=localStorage.getItem('vend_k')||'';}catch(e){}
+function $(i){return document.getElementById(i);}
+function plata(v,m){var n=Math.round(v*100)/100;return (m==='USD'?'USD ':'$')+n.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function sumas(v){var s={};v.forEach(function(x){if(x.estado!=='Vendido')return;s[x.moneda]=(s[x.moneda]||0)+x.comision;});var t=Object.keys(s).map(function(m){return plata(s[m],m);});return t.length?'Tu comisión: '+t.join(' + '):'Todavía sin comisión';}
+function n(v){var c=v.filter(function(x){return x.estado==='Vendido';}).length;return c+(c===1?' venta':' ventas');}
+function mesDe(f){var t=new Date(f).toLocaleDateString('es-AR',{month:'long',year:'numeric',timeZone:'America/Argentina/Buenos_Aires'}).replace(' de ',' ');return t.charAt(0).toUpperCase()+t.slice(1);}
+function dia(f){return new Date(f).toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',timeZone:'America/Argentina/Buenos_Aires'});}
+function cargar(){
+  $('msg').style.display='block';$('msg').textContent='Cargando tus ventas…';
+  if(!K){$('msg').textContent='Falta tu acceso. Pedile a Lily que te mande el enlace de nuevo.';return;}
+  fetch(URL_ADMIN,{method:'POST',headers:{'content-type':'application/json','x-vend-key':K},body:JSON.stringify({accion:'ventas_vendedora'})})
+  .then(function(r){return r.json().then(function(j){return {s:r.status,j:j};});})
+  .then(function(o){
+    if(!o.j||!o.j.ok){$('msg').textContent='No pude abrir tus ventas. Pedile a Lily que te mande el enlace de nuevo.';return;}
+    var v=o.j.ventas||[],ahora=mesDe(new Date()),delMes=v.filter(function(x){return mesDe(x.fecha)===ahora;});
+    $('nmes').textContent=n(delMes);$('cmes').textContent=sumas(delMes);
+    $('ntot').textContent=n(v);$('ctot').textContent=sumas(v);
+    var meses={},orden=[];v.forEach(function(x){var m=mesDe(x.fecha);if(!meses[m]){meses[m]=[];orden.push(m);}meses[m].push(x);});
+    var h='';orden.forEach(function(m){h+='<h2>'+m+'</h2>';meses[m].forEach(function(x){
+      h+='<div class="fila'+(x.estado==='Devuelto'?' dev':'')+'"><span>'+dia(x.fecha)+' · '+x.tipo+(x.estado==='Devuelto'?' (devuelta)':'')+'</span><span>'+(x.estado==='Vendido'?(x.exacto?'':'~')+plata(x.comision,x.moneda):'—')+'</span></div>';});});
+    $('lista').innerHTML=h||'<p class="nota" style="text-align:center">Todavía no hay ventas. Cuando alguien compre desde tu enlace, va a aparecer acá.</p>';
+    var pc=Math.round((o.j.porcentaje||0.3)*100);
+    $('pie').textContent='Tu comisión es el '+pc+' % del valor de venta, una vez descontado un 10 % por los costos de cobro (Mercado Pago o Polar). Lily te liquida el último día hábil de cada mes. Las ventas devueltas no suman.';
+    $('msg').style.display='none';$('cont').style.display='block';
+  }).catch(function(){$('msg').textContent='No pude conectarme. Revisá tu internet y probá de nuevo.';});
+}
+cargar();
+</script></body></html>
