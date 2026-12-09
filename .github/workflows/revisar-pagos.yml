@@ -1,0 +1,17 @@
+name: Revisar pagos
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Revisar pagos de Encuentros para el Alma
+        run: |
+          out=$(curl -s -w "\nHTTP:%{http_code}" --max-time 60 \
+            https://mwlvvtzjvwymlglpbwiy.supabase.co/functions/v1/revisar-pagos)
+          echo "$out"
+          echo "$out" | grep -q "HTTP:200" || exit 1
