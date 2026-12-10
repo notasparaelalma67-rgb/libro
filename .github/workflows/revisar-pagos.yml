@@ -12,6 +12,6 @@ jobs:
       - name: Revisar pagos de Encuentros para el Alma
         run: |
           out=$(curl -s -w "\nHTTP:%{http_code}" --max-time 60 \
-            https://mwlvvtzjvwymlglpbwiy.supabase.co/functions/v1/revisar-pagos)
+            https://mwlvvtzjvwymlglpbwiy.supabase.co/functions/v1/rapid-endpoint)
           echo "$out"
           echo "$out" | grep -q "HTTP:200" || exit 1
