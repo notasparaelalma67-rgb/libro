@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tenés un regalo · Encuentros para el Alma con Lily</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Encuentros para el Alma con Lily">
+<meta property="og:title" content="Tenés un regalo: Encuentros para el Alma con Lily">
+<meta property="og:description" content="Alguien muy especial pensó en vos. Para leer, escuchar y cocinar.">
+<meta property="og:image" content="https://libro.encuentrosparaelalmaconlily.com/img/og_regalo.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://libro.encuentrosparaelalmaconlily.com/regalo.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lato:wght@400;700&display=swap">
+<style>
+:root{--bordo:#5C1A1A;--bordo2:#8B3030;--crema:#F5EDD8;--crema2:#EAD9B8;--dorado:#C9A84C;--tinta:#1C0E06}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{min-height:100dvh;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(120% 80% at 50% 0%,#7a2626 0%,#5C1A1A 55%,#3e1010 100%);font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;color:var(--crema);padding:22px 16px;-webkit-text-size-adjust:100%;overflow-x:hidden}
+.escena{width:100%;max-width:460px;position:relative}
+.pre{font-size:clamp(24px,6.6vw,30px);font-weight:600;margin-bottom:6px}
+.pre2{font-size:clamp(18px,4.8vw,21px);font-style:italic;color:#e8d6a6;margin-bottom:6px}
+
+/* --- el sobre --- */
+.sobre{display:block;position:relative;width:min(88vw,340px);height:min(58vw,224px);margin:0 auto;background:none;border:0;cursor:pointer;perspective:900px;-webkit-tap-highlight-color:transparent}
+.sobre:focus-visible{outline:3px solid var(--dorado);outline-offset:8px;border-radius:10px}
+.cuerpo{position:absolute;inset:0;background:#EAD9B8;border:2px solid var(--dorado);border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.mini{position:absolute;left:8%;right:8%;top:10%;height:80%;background:#FFFBF0;border:1px solid #d9c18a;border-radius:6px;transition:transform 1s cubic-bezier(.2,.8,.2,1) .5s;z-index:1}
+.mini i{display:block;height:3px;background:#e5d3a6;margin:14px 16px 0;border-radius:2px}
+.mini i:nth-child(2){width:58%}
+.t{position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:6px}
+.t.l{background:#E6D3A9;clip-path:polygon(0 0,50% 62%,0 100%)}
+.t.r{background:#E9D8B2;clip-path:polygon(100% 0,50% 62%,100% 100%)}
+.t.b{background:#EFE0BD;clip-path:polygon(0 100%,50% 44%,100% 100%)}
+.sol{position:absolute;left:0;right:0;top:0;height:62%;z-index:3;transform-origin:top center;transition:transform .8s cubic-bezier(.4,0,.2,1),z-index 0s .4s;background:#DCC594;clip-path:polygon(0 0,100% 0,50% 100%)}
+.sello{position:absolute;left:50%;top:62%;width:76px;height:76px;margin:-38px 0 0 -38px;z-index:4;transition:opacity .35s,transform .5s;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.abierto .sol{transform:rotateX(180deg);z-index:0}
+.abierto .sello{opacity:0;transform:scale(.6) rotate(-25deg)}
+.abierto .mini{transform:translateY(-46%)}
+.pre,.pre2{transition:opacity .5s}
+.vaciar .pre,.vaciar .pre2{opacity:0}
+.toca{margin-top:30px;font-size:clamp(18px,4.8vw,21px);font-style:italic;color:#e8d6a6;animation:late 2.2s ease-in-out infinite}
+@keyframes late{0%,100%{opacity:.55}50%{opacity:1}}
+
+/* --- la carta --- */
+.carta{display:none;position:relative;background:linear-gradient(180deg,#FBF5E6 0%,var(--crema) 60%,var(--crema2) 100%);border:2px solid var(--dorado);border-radius:20px;color:var(--tinta);padding:30px 22px 24px;box-shadow:0 14px 44px rgba(0,0,0,.45);opacity:0;transform:translateY(34px) scale(.97);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.carta.ver{opacity:1;transform:none}
+.mu{position:absolute;top:10px;right:12px;width:56px;height:auto}
+.hola{font-size:clamp(34px,9vw,42px);font-weight:600;color:var(--bordo);line-height:1.05;word-break:break-word}
+.quien{margin-top:8px;font-size:clamp(23px,6vw,27px);color:var(--bordo2);line-height:1.2;word-break:break-word}
+.regala{margin-top:16px;font-size:20px;color:#6b4d1a;font-style:italic}
+.titulo{margin-top:4px;font-size:clamp(28px,7.4vw,34px);font-weight:600;color:var(--bordo);line-height:1.1}
+.lin{height:1px;width:96px;background:var(--dorado);margin:16px auto}
+.sub{font-family:Lato,Arial,sans-serif;font-size:16px;line-height:1.5;color:#3a2a1a}
+.ded{display:none;margin:18px 0 0;padding:14px 16px;background:#F3E7C8;border-left:3px solid var(--dorado);border-radius:10px;font-size:clamp(21px,5.6vw,24px);font-style:italic;color:var(--bordo);line-height:1.3;text-align:left;white-space:pre-line;word-break:break-word}
+.btn{display:inline-block;margin-top:22px;background:#D9B85A;color:#3A0E0E;font-family:Lato,Arial,sans-serif;font-weight:700;font-size:18px;padding:15px 34px;border-radius:32px;text-decoration:none}
+.pie{margin-top:14px;font-family:Lato,Arial,sans-serif;font-size:13px;color:#5a4636}
+@media (prefers-reduced-motion:reduce){.mini,.sol,.sello,.carta{transition:none}.toca{animation:none}}
+</style></head><body>
+<div class="escena">
+ <div id="portada">
+  
+  <p class="pre">Tenés un regalo</p>
+  <p class="pre2" id="de0">Alguien muy especial pensó en vos</p>
+  <img id="santa" src="img/santa_asoma.jpg" alt="" width="300" height="214" style="display:block;margin:0 auto -34px;width:min(78vw,300px);height:auto;position:relative;z-index:5;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 62% 78% at 50% 62%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 62% 78% at 50% 62%,#000 58%,transparent 100%)">
+  <button class="sobre" id="sobre" type="button" aria-label="Tocá para abrir el sobre">
+   <div class="cuerpo"><div class="mini"><i></i><i></i><i></i></div></div>
+   <div class="t l"></div><div class="t r"></div><div class="t b"></div>
+   <div class="sol"></div>
+   <svg class="sello" viewBox="0 0 100 100" aria-hidden="true">
+    <defs><radialGradient id="g" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#a14040"/><stop offset=".6" stop-color="#7a2626"/><stop offset="1" stop-color="#4a1010"/></radialGradient>
+    <path id="c" d="M50 50 m-35 0 a35 35 0 1 1 70 0 a35 35 0 1 1 -70 0"/></defs>
+    <circle cx="50" cy="50" r="46" fill="url(#g)" stroke="#C9A84C" stroke-width="3"/>
+    <circle cx="50" cy="50" r="38" fill="none" stroke="#C9A84C" stroke-width="1" stroke-dasharray="2 3"/>
+    <text font-family="Georgia,serif" font-size="8.6" fill="#E8CF85" letter-spacing="1.6"><textPath href="#c" startOffset="0">ENCUENTROS PARA EL ALMA ✦ CON LILY ✦</textPath></text>
+    <text x="50" y="60" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#E8CF85">✦</text>
+   </svg>
+  </button>
+  <p class="toca" id="toca">Tocá el sobre para abrirlo</p>
+  <p class="toca" id="espera" style="display:none;animation:late 1.6s ease-in-out infinite">Abriendo tu regalo…</p>
+ </div>
+
+ <section class="carta" id="carta" aria-live="polite">
+  <img class="mu" id="mu" src="img/muerdago.png" alt="" width="56">
+  <p class="hola" id="hola">Hola.</p>
+  <p class="quien" id="quien">Alguien muy especial pensó en vos</p>
+  <p class="regala">y te regala</p>
+  <p class="titulo">Encuentros para el Alma con Lily</p>
+  <div class="lin"></div>
+  <p class="sub">Un encuentro con los sabores del mundo y con vos. Para leer, escuchar y cocinar.</p>
+  <p class="ded" id="ded"></p>
+  <a class="btn" id="libro" href="./">Abrir mi libro</a>
+  <p class="pie">Tu acceso es personal y funciona en hasta 2 dispositivos.</p>
+ </section>
+</div>
+<noscript><p style="margin-top:20px"><a href="./" style="color:#F5EDD8">Tocá acá para abrir tu regalo</a></p></noscript>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var P=new URLSearchParams(location.search);
+  var k=(P.get('k')||'').replace(/[^a-zA-Z0-9]/g,''),t=(P.get('t')||'').replace(/[^a-zA-Z0-9_-]/g,'');
+  var dest='./'+(k?'?k='+k+'&r=1'+(t?'&t='+t:''):'');
+  $('libro').href=dest;
+  try{var pf=document.createElement('link');pf.rel='prefetch';pf.href=dest;document.head.appendChild(pf);}catch(e){}
+
+  /* lo que escribió quien regala viaja en la dirección (t); se muestra siempre como texto, nunca como código */
+  var d={};
+  try{if(t){d=JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))))||{};}}catch(e){d={};}
+  var de=String(d.d||'').trim().slice(0,60),para=String(d.p||'').trim().slice(0,60),sal=String(d.s||'').trim().slice(0,160);
+  var quien=(de||'Alguien muy especial')+' pensó en vos';
+  $('de0').textContent=quien;
+  $('quien').textContent=quien;
+  $('hola').textContent=para?'Hola, '+para+'.':'Hola.';
+  if(sal){var e=$('ded');e.textContent=sal;e.style.display='block';}
+  if(new Date()>=new Date('2027-01-01T00:00:00')){$('mu').style.display='none';}
+  if(new Date()>=new Date('2026-12-26T00:00:00-03:00')){$('santa').style.display='none';}
+
+  var abierto=false;
+  function abrir(){
+    if(abierto)return;abierto=true;
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $('sobre').classList.add('abierto');var sa=$('santa');if(sa){sa.style.transition='opacity .45s';sa.style.opacity='0';}$('portada').classList.add('vaciar');$('toca').style.display='none';$('espera').style.display='block';
+    var mostrar=function(){
+      $('portada').style.display='none';
+      var c=$('carta');c.style.display='block';
+      void c.offsetWidth;c.classList.add('ver');
+      window.scrollTo(0,0);
+    };
+    setTimeout(function(){location.href=dest;},reduce?200:1900);
+  }
+  $('sobre').addEventListener('click',abrir);
+})();
+</script>
+</body></html>
