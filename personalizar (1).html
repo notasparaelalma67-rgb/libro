@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Personalizar tu regalo · Encuentros para el Alma con Lily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lato:wght@400;700&display=swap">
+<style>
+:root{--bordo:#5C1A1A;--bordo2:#8B3030;--crema:#F5EDD8;--crema2:#EAD9B8;--dorado:#C9A84C;--tinta:#1C0E06}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:radial-gradient(120% 80% at 50% 0%,#7a2626 0%,var(--bordo) 55%,#3e1010 100%);color:var(--tinta);font-family:Lato,Arial,sans-serif;min-height:100dvh;padding:18px 14px 30px;display:flex;justify-content:center}
+main{width:100%;max-width:520px}
+.tarjeta{background:linear-gradient(180deg,#FBF5E6 0%,var(--crema) 60%,var(--crema2) 100%);border:2px solid var(--dorado);border-radius:20px;padding:0 0 22px;box-shadow:0 14px 44px rgba(0,0,0,.4);overflow:hidden;position:relative}
+.mu{position:absolute;top:10px;right:12px;width:62px;height:auto;pointer-events:none}
+.cab{text-align:center;padding:20px 20px 0}
+.logo{display:block;margin:0 auto;width:min(50%,170px);height:auto}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(28px,7.4vw,36px);line-height:1.1;color:var(--bordo);text-align:center;margin:12px 18px 6px}
+.sub{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(18px,4.8vw,21px);color:var(--bordo2);text-align:center;margin:0 22px 12px;line-height:1.25}
+.lin{height:1px;width:96px;background:var(--dorado);margin:2px auto 14px}
+.cuerpo{padding:0 22px}
+.paso{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a6a1d;margin:16px 0 6px}
+label.f{display:block;font-size:15.5px;color:var(--bordo);font-weight:700;margin:10px 0 4px}
+input[type=text],textarea{width:100%;font:inherit;font-size:17px;color:var(--tinta);background:#fffaf0;border:1.5px solid #d9c18a;border-radius:12px;padding:11px 13px;outline:none}
+input[type=text]:focus,textarea:focus{border-color:var(--bordo2);box-shadow:0 0 0 3px rgba(139,48,48,.15)}
+textarea{height:5.4em;resize:none;line-height:1.35}
+.cnt{font-size:12.5px;color:#7a6a58;text-align:right;margin-top:3px}
+.vista{background:var(--crema2);border-radius:14px;padding:13px 15px;margin-top:6px;font-size:16px;line-height:1.5;border:1px dashed #c7a95d;white-space:pre-line}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;font:inherit;font-weight:700;font-size:17.5px;padding:14px 18px;border-radius:32px;border:2px solid var(--dorado);cursor:pointer;margin-top:10px}
+.btn.wa{background:var(--bordo);color:var(--crema)}
+.btn.ma{background:transparent;color:var(--bordo)}
+.btn[aria-disabled=true]{opacity:.4;pointer-events:none}
+.aviso{margin:14px 0 0;background:#fff3d6;border:1.5px solid var(--dorado);border-radius:12px;padding:11px 13px;font-size:15px;line-height:1.45;color:#4a2d10}
+.aviso b{color:var(--bordo)}
+.err{display:none;margin:16px 0 0;background:#f7d9d9;border:1.5px solid #c46a6a;border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.45;color:#5C1A1A}
+.prog{margin-top:22px;padding-top:6px;border-top:1px solid #d9c18a}
+.prog p.exp{font-size:16px;line-height:1.45;color:#4a2d10;margin:4px 0 6px}
+input[type=email],input[type=date]{width:100%;font:inherit;font-size:17px;color:var(--tinta);background:#fffaf0;border:1.5px solid #d9c18a;border-radius:12px;padding:11px 13px;outline:none}
+input[type=email]:focus,input[type=date]:focus{border-color:var(--bordo2);box-shadow:0 0 0 3px rgba(139,48,48,.15)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px}
+.chip{font:inherit;font-size:15px;font-weight:700;color:var(--bordo);background:#fffaf0;border:1.5px solid var(--dorado);border-radius:22px;padding:8px 14px;cursor:pointer}
+.chip.on{background:var(--bordo);color:var(--crema)}
+.btn.pg{background:var(--bordo);color:var(--crema)}
+.btn.pg[disabled]{opacity:.5;pointer-events:none}
+.ok{display:none;margin:14px 0 0;background:#e6f2df;border:1.5px solid #7fae6f;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.45;color:#243d1c}
+.mal{display:none;margin:14px 0 0;background:#f7d9d9;border:1.5px solid #c46a6a;border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.45;color:#5C1A1A}
+.pie{text-align:center;font-size:13.5px;color:#5a4636;margin:16px 20px 0;line-height:1.45}
+.pie a{color:var(--bordo)}
+</style></head><body>
+<main>
+<div class="tarjeta">
+ <svg class="mu" viewBox="0 0 120 90" aria-hidden="true"><g><path d="M8 62C26 30 54 22 86 30C70 40 58 62 36 70C26 74 14 72 8 62Z" fill="#2F5A2E"/><path d="M8 62C28 52 52 44 86 30" fill="none" stroke="#9BC48D" stroke-width="1.4"/><path d="M60 82C60 50 76 26 108 14C108 44 92 70 66 84C64 86 60 86 60 82Z" fill="#3B6E38"/><path d="M62 80C76 58 90 38 108 14" fill="none" stroke="#9BC48D" stroke-width="1.4"/></g><circle cx="58" cy="58" r="9" fill="#C21F2A"/><circle cx="73" cy="62" r="9" fill="#D8303B"/><circle cx="64" cy="73" r="9" fill="#B01822"/><circle cx="55" cy="55" r="2.4" fill="#F7B7B7"/><circle cx="70" cy="59" r="2.4" fill="#F7B7B7"/><circle cx="61" cy="70" r="2.4" fill="#F7B7B7"/></svg>
+ <div class="cab"><img class="logo" alt="Encuentros para el Alma con Lily" src="img/logo_mail.png"></div>
+ <h1>Personalizá tu regalo</h1>
+ <p class="sub">Es opcional: con el nombre de quien lo recibe y un saludo tuyo, queda más lindo.</p>
+ <div class="lin"></div>
+ <div class="cuerpo">
+  <div class="err" id="err"><b>Falta algo.</b> Abrí esta página desde el botón del mail que te enviamos con tu regalo. Si el problema sigue, escribinos a <a href="mailto:notasparaelalma67@gmail.com">notasparaelalma67@gmail.com</a></div>
+  <div class="paso">1 · Tu nombre</div>
+  <label class="f" for="de">¿De parte de quién es el regalo?</label>
+  <input type="text" id="de" placeholder="Por ejemplo, Susana" maxlength="40" autocomplete="given-name">
+  <div class="paso">2 · Quién lo recibe</div>
+  <label class="f" for="para">Nombre de la persona</label>
+  <input type="text" id="para" placeholder="Por ejemplo, Marta" maxlength="40" autocomplete="off">
+  <div class="paso">3 · Un saludo tuyo (opcional)</div>
+  <textarea id="sal" maxlength="160" placeholder="Si querés, escribí unas palabras para ella o para él"></textarea>
+  <div class="cnt"><span id="n">0</span>/160</div>
+  <div class="paso">Así va a llegar tu mensaje</div>
+  <div class="vista" id="vista"></div>
+  <div class="aviso"><b>Un solo cuidado:</b> no toques vos el botón «Abrir mi regalo» de la tarjeta. Es para quien lo recibe: al tocarlo, el libro queda a su nombre.</div>
+  <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+  <a class="btn ma" id="ma" href="#">Enviar por mail</a>
+ <div class="prog">
+  <div class="paso">4 · ¿Querés que llegue en una fecha especial?</div>
+  <p class="exp">Es opcional. Si querés, nosotros le mandamos el regalo por mail ese día, con tu nombre y tu saludo. Por ejemplo, para Navidad. Le llega pasada la medianoche (hora de Argentina) de ese día, así nadie lo recibe tarde.</p>
+  <label class="f" for="pmail">Mail de la persona</label>
+  <input type="email" id="pmail" placeholder="Por ejemplo, marta@gmail.com" maxlength="120" autocomplete="off" inputmode="email">
+  <label class="f" for="pfecha">¿Qué día le llega?</label>
+  <div class="chips" id="chips"></div>
+  <input type="date" id="pfecha">
+  <button class="btn pg" id="pg" type="button">Programar la entrega</button>
+  <div class="ok" id="pok" role="status"></div>
+  <div class="mal" id="pmal" role="alert"></div>
+ </div>
+ </div>
+ <p class="pie">Cualquier duda, escribinos a <a href="mailto:notasparaelalma67@gmail.com">notasparaelalma67@gmail.com</a></p>
+</div>
+</main>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)};
+ var P=new URLSearchParams(location.search),K=(P.get('k')||'').replace(/[^a-zA-Z0-9]/g,'');
+ var SITIO='https://libro.encuentrosparaelalmaconlily.com/';
+ if(new Date()>=new Date('2027-01-01T00:00:00')){var m=document.querySelector('.mu');if(m)m.style.display='none';}
+ function dat(){var o={d:($('de').value||'').trim(),p:($('para').value||'').trim(),s:($('sal').value||'').trim()};
+  try{return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}catch(e){return '';}}
+ function url(){return SITIO+'regalo.html?k='+K+'&t='+dat();}
+ function msg(plano){
+  var de=($('de').value||'').trim(),para=($('para').value||'').trim(),sal=($('sal').value||'').trim();
+  var T=plano?'':'*',I=plano?'':'_';
+  return 'Hola'+(para?', '+para:'')+'.\n\n'+(de?de:'Alguien que te quiere')+' pensó en vos y te regala:\n\n'+T+'Encuentros para el Alma con Lily'+T+'\n\n'
+   +'Un encuentro con los sabores del mundo y con vos. Para leer, escuchar y cocinar.\n\n'
+   +(sal?I+sal+I+'\n\n':'')
+   +'Tocá acá para abrir tu regalo:\n'+(plano&&K?'':'')+url();
+ }
+ function pinta(){
+  $('vista').textContent=msg(true).replace(url(),'[tu tarjeta de regalo]');
+  $('n').textContent=($('sal').value||'').length;
+  if(!K){$('err').style.display='block';$('wa').setAttribute('aria-disabled','true');$('ma').setAttribute('aria-disabled','true');return;}
+  $('wa').href='https://wa.me/?text='+encodeURIComponent(msg(false));
+  $('ma').href='mailto:?subject='+encodeURIComponent('Un regalo para vos: Encuentros para el Alma con Lily')+'&body='+encodeURIComponent(msg(true));
+ }
+ ['de','para','sal'].forEach(function(i){$(i).addEventListener('input',pinta)});
+ pinta();
+
+ /* ---- Programar la entrega en una fecha ---- */
+ var URL_PROG='https://mwlvvtzjvwymlglpbwiy.supabase.co/functions/v1/programar';
+ var MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+ function pad(n){return (n<10?'0':'')+n;}
+ function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+ function larga(f){var p=f.split('-');return parseInt(p[2],10)+' de '+MESES[parseInt(p[1],10)-1];}
+ var hoy=new Date();
+ $('pfecha').min=iso(hoy);$('pfecha').max='2027-03-31';
+ function proxima(m,d){var y=hoy.getFullYear(),f=new Date(y,m-1,d);if(iso(f)<iso(hoy))f=new Date(y+1,m-1,d);return iso(f);}
+ [['Nochebuena · 24 de diciembre',12,24],['Navidad · 25 de diciembre',12,25],['Año Nuevo · 1 de enero',1,1]].forEach(function(c){
+  var f=proxima(c[1],c[2]);if(f>'2027-03-31')return;
+  var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c[0];
+  b.onclick=function(){$('pfecha').value=f;marca();};$('chips').appendChild(b);
+ });
+ function marca(){var v=$('pfecha').value;[].forEach.call($('chips').children,function(b){b.classList.toggle('on',false);});
+  [['Nochebuena',12,24],['Navidad',12,25],['Año Nuevo',1,1]].forEach(function(c,i){var f=proxima(c[1],c[2]);if(f===v&&$('chips').children[i])$('chips').children[i].classList.add('on');});}
+ $('pfecha').addEventListener('input',marca);
+ var MSG={email:'Ese mail no parece correcto. Fijate que esté bien escrito.',fecha:'Elegí el día en que querés que llegue.',pasada:'Ese día ya pasó. Elegí una fecha de hoy en adelante.',lejana:'Esa fecha queda muy lejos. Elegí una antes de abril de 2027.',token:'No pudimos reconocer tu regalo. Abrí esta página desde el botón del mail que te enviamos con tu regalo.',ya_enviado:'Este regalo ya se envió, así que no se puede cambiar la fecha.',red:'No se pudo guardar. Revisá tu conexión y probá de nuevo.',otro:'No se pudo guardar. Probá de nuevo en un rato. Si sigue, escribinos a notasparaelalma67@gmail.com'};
+ function mostrar(ok,txt){$('pok').style.display=ok?'block':'none';$('pmal').style.display=ok?'none':'block';(ok?$('pok'):$('pmal')).textContent=txt;(ok?$('pok'):$('pmal')).scrollIntoView({behavior:'smooth',block:'center'});}
+ $('pg').addEventListener('click',function(){
+  var mail=($('pmail').value||'').trim(),fecha=$('pfecha').value;
+  $('pok').style.display='none';$('pmal').style.display='none';
+  if(!K){mostrar(false,MSG.token);return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){mostrar(false,MSG.email);return;}
+  if(!fecha){mostrar(false,MSG.fecha);return;}
+  var b=$('pg');b.disabled=true;b.textContent='Guardando…';
+  fetch(URL_PROG,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({accion:'guardar',k:K,para_email:mail,fecha:fecha,de:($('de').value||'').trim(),para:($('para').value||'').trim(),sal:($('sal').value||'').trim()})})
+  .then(function(r){return r.json().catch(function(){return {ok:false};});})
+  .then(function(j){
+   if(j&&j.ok){mostrar(true,'Listo. El '+larga(fecha)+', pasada la medianoche (hora de Argentina), le llega el regalo a '+mail+', con tu nombre y tu saludo. Conviene avisarle que, si no lo ve, lo busque en Spam o Promociones. Si querés cambiar el día, volvé a programarlo acá.');}
+   else{mostrar(false,MSG[j&&j.error]||MSG.otro);}
+  })
+  .catch(function(){mostrar(false,MSG.red);})
+  .then(function(){b.disabled=false;b.textContent='Programar la entrega';});
+ });
+})();
+</script>
+</body></html>
