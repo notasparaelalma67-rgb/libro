@@ -1,0 +1,20 @@
+name: Enviar regalos programados
+
+# Cada 5 minutos le pide a Supabase que mande los regalos cuya fecha de entrega ya llegó.
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enviar regalos programados de Encuentros para el Alma
+        run: |
+          out=$(curl -s -w "\nHTTP:%{http_code}" --max-time 60 -X POST \
+            -H "content-type: application/json" \
+            -d '{"accion":"enviar_pendientes"}' \
+            https://mwlvvtzjvwymlglpbwiy.supabase.co/functions/v1/programar)
+          echo "$out"
+          echo "$out" | grep -q "HTTP:200" || exit 1
